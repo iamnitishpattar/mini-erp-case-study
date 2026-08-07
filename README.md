@@ -1,0 +1,90 @@
+# Mini ERP & CRM Operations Portal
+
+A full-stack operations portal built for wholesale/distribution companies. Features include role-based authentication, customer CRM, inventory management with stock ledger tracking, and transactional sales challan generation.
+
+## 🚀 Tech Stack
+
+### Backend
+- **Node.js + Express.js**
+- **TypeScript** (Strict mode)
+- **Prisma ORM** (Configured for SQLite/Postgres)
+- **Zod** (Schema validation)
+- **JWT & bcrypt** (Authentication & Security)
+
+### Frontend
+- **React 18** (Vite)
+- **TypeScript**
+- **Axios** (API Client with interceptors)
+- **React Router v6**
+- **Custom CSS Design System** (Zero dependencies, fully responsive dark mode)
+
+## ✨ Core Features
+
+1. **Role-Based Access Control (RBAC)**
+   - Roles: `ADMIN`, `SALES`, `WAREHOUSE`, `ACCOUNTS`.
+   - UI and API routes are conditionally protected based on the user's role.
+
+2. **Customer CRM**
+   - Create and manage customer profiles (Retail, Wholesale, Distributor).
+   - Track follow-up dates and attach chronological follow-up notes.
+
+3. **Product & Inventory Management**
+   - Catalog management (SKU, categories, pricing).
+   - Track current stock levels and set Minimum Stock Alerts.
+   - Dedicated ledger to track all manual Stock IN/OUT movements.
+
+4. **Sales Challans**
+   - Create a multi-item challan saved in a `DRAFT` state.
+   - When confirmed, the backend performs a transactional check to ensure sufficient stock exists for all items before reducing inventory and finalizing the challan.
+
+## 🛠️ Local Development Setup
+
+### 1. How the Server Was Set Up
+The backend is a Node.js (Express) application strictly typed with TypeScript. It uses Prisma ORM to interact with the database. The frontend is a React 18 SPA bootstrapped with Vite. Both run concurrently in development mode.
+
+### 2. How Environment Variables Are Managed
+Environment variables are managed securely using `.env` files. 
+- In the `backend/`, a `.env` file must contain the `DATABASE_URL`, `JWT_SECRET`, and `PORT`. 
+- In the `frontend/`, Vite utilizes `.env` files (e.g., `VITE_API_URL`) to configure the backend API endpoint dynamically across environments.
+
+### 3. How to Run the Project Locally
+**Prerequisites:** Node.js v18+ and npm.
+
+**Backend Setup:**
+```bash
+cd backend
+npm install
+# Setup the database and seed test data
+npm run db:push
+npm run db:seed
+# Start the development server (runs on http://localhost:5000)
+npm run dev
+```
+
+**Frontend Setup:**
+```bash
+# In a new terminal window
+cd frontend
+npm install
+# Start the Vite development server (runs on http://localhost:5173)
+npm run dev
+```
+
+## 🔐 Default Seeded Credentials
+When you run the seed script, the following demo users are created (Password for all: `password123`):
+- admin@erp.com
+- sales@erp.com
+- warehouse@erp.com
+- accounts@erp.com
+
+## ☁️ How to Deploy the Project
+Deployment instructions are fully documented in the `AWS_DEPLOYMENT_GUIDE.md` file located in the root directory. It covers deploying the Database to Amazon RDS, the Backend to Elastic Beanstalk, and the Frontend to S3 + CloudFront.
+
+## 💡 Any Assumptions Made
+1. **Stock Validation:** It is assumed that stock must NEVER go below 0. If a challan tries to deduct more stock than available, the entire transaction is rolled back and an error is returned.
+2. **Product Snapshots:** It is assumed that historical challans should not change if a product's name or price changes in the future, which is why product snapshot data is saved in the `ChallanItem` table.
+3. **Draft Challans:** It is assumed that Draft challans do not affect inventory levels until they are moved to the "Confirmed" state.
+4. **Local Database:** It is assumed the reviewer will evaluate this locally, so a `docker-compose.yml` file is provided for Postgres, but the Prisma schema can be easily switched to SQLite for zero-setup execution.
+
+## 📚 API Documentation
+- See `mini_erp_postman_collection.json` in the root directory. Import this into Postman to test the backend directly.

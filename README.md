@@ -88,3 +88,37 @@ Deployment instructions are fully documented in the `AWS_DEPLOYMENT_GUIDE.md` fi
 
 ## 📚 API Documentation
 - See `mini_erp_postman_collection.json` in the root directory. Import this into Postman to test the backend directly.
+
+## 🏗️ Architecture Explanation
+
+The system follows a standard Client-Server architecture separated into distinct layers for modularity and scalability.
+
+```mermaid
+graph TD
+    Client[React Frontend SPA] -->|REST API / JSON| Gateway[Express.js API Router]
+    
+    subgraph Node.js Backend
+        Gateway --> Auth[Auth Middleware / JWT]
+        Auth --> Controllers[Controllers Layer]
+        Controllers --> Services[Business Logic Services]
+        Services --> ORM[Prisma ORM]
+    end
+    
+    ORM -->|Read/Write| DB[(Relational Database)]
+```
+
+- **Frontend:** A React 18 Single Page Application (SPA) built with Vite. It handles state management, routing, and UI interactions. It communicates with the backend via Axios.
+- **Backend (API):** A Node.js and Express application written in TypeScript. 
+  - **Controllers:** Handle HTTP requests, responses, and Zod input validation.
+  - **Services:** Contain the core business logic (e.g., transactional logic for Challan creation and stock deduction).
+- **Data Access:** Prisma ORM acts as the data access layer, providing a type-safe interface.
+- **Database:** A relational database (configured for SQLite for zero-config local testing, fully compatible with PostgreSQL) stores all business entities.
+
+## ⚠️ Known Limitations & Incomplete Parts
+
+While the core modules are fully operational, the following limitations exist due to the time constraints of the assignment:
+
+1. **Bonus Features Not Implemented:** PDF invoice exports, AWS S3 image uploads, and GitHub actions CI/CD pipelines were skipped to focus on core logic.
+2. **Local Database Fallback:** The project defaults to SQLite to allow reviewers to run the project instantly without setting up Docker or PostgreSQL, though the Prisma schema easily maps to PostgreSQL.
+3. **Advanced Filtering:** While basic search is implemented across core modules, complex multi-field filtering (e.g., filtering stock movements by specific date ranges) is limited.
+4. **Pagination Optimization:** Standard offset-based pagination is implemented rather than cursor-based pagination.

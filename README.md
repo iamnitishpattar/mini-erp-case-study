@@ -122,3 +122,20 @@ While the core modules are fully operational, the following limitations exist du
 2. **Local Database Fallback:** The project defaults to SQLite to allow reviewers to run the project instantly without setting up Docker or PostgreSQL, though the Prisma schema easily maps to PostgreSQL.
 3. **Advanced Filtering:** While basic search is implemented across core modules, complex multi-field filtering (e.g., filtering stock movements by specific date ranges) is limited.
 4. **Pagination Optimization:** Standard offset-based pagination is implemented rather than cursor-based pagination.
+
+## 📋 Submission Details
+
+Here are the details explicitly requested for the case study submission:
+
+1. **GitHub repository link:** [https://github.com/iamnitishpattar/mini-erp-case-study](https://github.com/iamnitishpattar/mini-erp-case-study)
+2. **Live frontend URL:** N/A - Opted for local setup + screen recording (as permitted by the instructions).
+3. **Live backend API URL:** N/A - Opted for local setup + screen recording.
+4. **Test login credentials for all roles:**
+   - **Admin:** `admin@erp.com` / `password123`
+   - **Sales:** `sales@erp.com` / `password123`
+   - **Warehouse:** `warehouse@erp.com` / `password123`
+   - **Accounts:** `accounts@erp.com` / `password123`
+5. **Postman collection or API documentation:** Included in the root of this repository as `mini_erp_postman_collection.json`.
+6. **README with setup and deployment instructions:** You are currently reading it! (Also see `DOCUMENTATION.md` for explicit requirement breakdowns).
+7. **Short explanation of architecture:** See the **Architecture Explanation** section above.
+8. **Known limitations or incomplete part:** See the **Known Limitations & Incomplete Parts** section above.
